@@ -1,0 +1,107 @@
+/* Section 4: v1 plate tool. Everything fits one 1920x1080 screen; no text below 14px. */
+.v1-layout { display: grid; grid-template-columns: 380px 1fr; gap: var(--gap); align-items: start; }
+.v1-results { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.v1-res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+.v1-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.v1 .card { padding: 16px 20px; }
+
+.v1-noai { display: flex; align-items: center; gap: 10px; font-size: var(--fs-s); color: var(--ink-2); line-height: 1.3; }
+.v1-noai .tag { flex: none; }
+
+/* steps */
+.v1-step { display: flex; flex-direction: column; gap: 12px; }
+.v1-step p { margin: 0; }
+.v1-step-h { display: flex; align-items: center; gap: 10px; }
+.v1-step-h h3 { font-size: var(--fs-m); }
+.v1-stepnum {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-wash); color: var(--accent);
+  font-weight: 700; font-size: var(--fs-s); display: inline-flex; align-items: center; justify-content: center;
+}
+.v1-step > .btn { align-self: flex-start; }
+.v1-chipwrap { display: flex; flex-direction: column; gap: 8px; }
+.v1-chipwrap:empty { display: none; }
+.v1-chip {
+  display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: var(--r); background: var(--plane);
+}
+.v1-fileicon {
+  flex: none; width: 38px; height: 46px; border-radius: 4px; background: #fff; border: 1px solid var(--axis);
+  display: inline-flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+  font-size: var(--fs-xs); font-weight: 700; color: var(--ink-2);
+}
+.v1-chip-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.v1-fname { font-weight: 600; font-size: var(--fs-s); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v1-dl { padding: 4px 12px; font-size: var(--fs-m); }
+.v1-peek {
+  margin: 0; padding: 8px 10px; background: #fbfbfc; border: 1px solid var(--line); border-radius: 6px;
+  font: 14px/1.35 ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; color: var(--ink-2);
+  white-space: pre; overflow: hidden; text-overflow: ellipsis;
+}
+.v1-link {
+  align-self: flex-start; background: none; border: 0; padding: 0; cursor: pointer;
+  font: 600 var(--fs-s) var(--font); color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+}
+.v1-link:focus-visible { outline: 3px solid #9dc8f7; outline-offset: 2px; }
+
+.v1-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.v1-drop {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 12px; text-align: center;
+  border: 2px dashed var(--axis); border-radius: var(--r); cursor: pointer; background: #fff;
+  transition: background 120ms, border-color 120ms;
+}
+.v1-drop:hover, .v1-drop.over { border-color: var(--accent); background: var(--accent-wash); }
+.v1-drop-main { font-weight: 600; font-size: var(--fs-s); }
+.v1-drop .muted { font-size: var(--fs-s); }
+.v1-status { font-size: var(--fs-s); line-height: 1.35; display: flex; flex-direction: column; gap: 6px; }
+.v1-status:empty { display: none; }
+.v1-ok strong { color: var(--good-text); }
+.v1-errmsg { color: var(--bad-text); background: var(--bad-wash); padding: 8px 10px; border-radius: 6px; }
+
+/* artefact bar */
+.v1-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 8px 16px;
+  background: var(--plane); border-radius: var(--r); font-size: var(--fs-s);
+}
+.v1-bar-h { font-weight: 650; color: var(--ink-2); }
+.v1-seed { width: 96px; }
+
+/* cards */
+.v1-card { display: flex; flex-direction: column; gap: 10px; }
+.v1-card-h { display: flex; align-items: baseline; gap: 12px; }
+.v1-heat svg, .v1-chart svg { display: block; }
+.v1-well { cursor: default; }
+.v1-wl { font-size: 15px; font-weight: 700; pointer-events: none; }
+svg text.v1-empty-svg { font-size: var(--fs-m); fill: var(--ink-2); }
+.v1-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-size: var(--fs-xs); color: var(--ink-2); }
+.v1-leg-item { display: inline-flex; align-items: center; gap: 8px; }
+.v1-leg-item b { color: var(--ink); }
+.v1-ramp { display: inline-block; width: 120px; height: 12px; border-radius: 3px; }
+.v1-dash { display: inline-block; width: 26px; height: 0; border-top: 2.5px dashed var(--ink); }
+
+.v1-zcard { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.v1-z { display: flex; flex-direction: column; gap: 6px; }
+.v1-zrow { display: flex; align-items: center; gap: 16px; }
+.v1-hero { font-size: 56px; }
+.v1-zcard .btn { flex: none; }
+
+.v1-stats { display: grid; grid-template-columns: 1.3fr 1fr 0.8fr; gap: 12px; }
+.v1-statv { font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; }
+.v1-stat .small { font-size: var(--fs-xs); }
+
+.v1-pt { fill: var(--s-bo); fill-opacity: 0.55; stroke: #fff; stroke-width: 1; }
+.v1-pt-outer { fill: #fff; fill-opacity: 1; stroke: var(--s-bo); stroke-width: 2; }
+.v1-pt:hover { stroke: var(--ink); stroke-width: 2; }
+.v1-curve { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.v1-ic50line { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.v1-ic50dot { fill: var(--ink); stroke: #fff; stroke-width: 2; }
+svg text.v1-ann { font-size: var(--fs-s); }
+
+.v1-flags { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.v1-flags li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: start; font-size: var(--fs-s); line-height: 1.35; }
+.v1-flags .pill { justify-content: center; font-size: var(--fs-xs); }
+.pill.v1-idle { background: var(--plane); color: var(--ink-2); }
+.pill.v1-idle::before { content: '–'; }
+.v1-thresh { margin: 2px 0 0; font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.35; }
+.v1-bar .toggle input.v1-seed { width: 96px; height: auto; }
+.pill.na { background: var(--plane); color: var(--ink-2); }
+.pill.na::before { content: "–"; }

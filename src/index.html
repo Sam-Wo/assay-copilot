@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assay Optimisation Copilot</title>
+<!-- Dev entry: open this file directly. `node build.mjs` inlines every <link>/<script> below into dist/assay-copilot.html -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections-static.css">
+<link rel="stylesheet" href="css/race.css">
+<link rel="stylesheet" href="css/v1tool.css">
+<link rel="stylesheet" href="css/failure.css">
+</head>
+<body>
+<noscript>This presentation needs JavaScript enabled.</noscript>
+<script src="js/core/ns.js"></script>
+<script src="js/ui/dom.js"></script>
+<script src="js/ui/shell.js"></script>
+<!-- simulation engine (no DOM) -->
+<script src="js/core/assay-kit.js"></script>
+<script src="js/core/assay-biochem.js"></script>
+<script src="js/core/assay-cell.js"></script>
+<script src="js/core/gp.js"></script>
+<script src="js/core/strategies.js"></script>
+<!-- v1 plate tool engine (no DOM) -->
+<script src="js/core/fit4pl.js"></script>
+<script src="js/core/platefile.js"></script>
+<!-- shared chart components -->
+<script src="js/ui/charts.js"></script>
+<!-- sections, in talk order -->
+<script src="js/sections/s1-problem.js"></script>
+<script src="js/sections/s2-decisions.js"></script>
+<script src="js/sections/s3-race.js"></script>
+<script src="js/sections/s4-v1tool.js"></script>
+<script src="js/sections/s5-failure.js"></script>
+<script src="js/sections/s6-rollout.js"></script>
+<script src="js/sections/s7-process.js"></script>
+<script src="js/sections/a1-deploy.js"></script>
+</body>
+</html>

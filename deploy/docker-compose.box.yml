@@ -1,0 +1,12 @@
+# Homelab box layout: ~/assay-copilot/{docker-compose.yml, Caddyfile, site/index.html}
+# Deploy from this machine with ./deploy.sh <ssh-host>   (builds, copies, restarts)
+# Cloudflare Tunnel: add an ingress rule  <subdomain>.<your-domain>  ->  http://localhost:8092
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - '8092:80' # 8080 = Pi-hole, 8091 = onco-ward
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro

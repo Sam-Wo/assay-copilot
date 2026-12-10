@@ -1,0 +1,16 @@
+# Static server for the Assay Optimisation Copilot (same pattern as onco-ward).
+# TLS is terminated by Cloudflare at the edge, so plain :80 here.
+# Single self-contained index.html: always revalidate, so a redeploy before Thursday is seen immediately.
+# noindex: this is an interview demo shared by link, not something to surface in search results.
+:80 {
+	root * /srv
+	encode zstd gzip
+	header {
+		Cache-Control "no-cache"
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+	}
+	file_server
+}
