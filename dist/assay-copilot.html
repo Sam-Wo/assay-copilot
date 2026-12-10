@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Assay Optimisation Copilot</title>
 <!-- Dev entry: open this file directly. `node build.mjs` inlines every <link>/<script> below into dist/assay-copilot.html -->
 <style>/* css/base.css */
@@ -5504,9 +5505,9 @@ svg text.v1-ann { font-size: var(--fs-s); }
         h('li', null, 'Never mandate, never police, but analyse usage'),
         h('li', null, 'Incremental, stepwise changes over a revolution')));
 
-    // Presenter and links, so interviewers can revisit. LIVE_URL is filled in once the domain exists.
+    // Presenter and links, so interviewers can revisit. LIVE_URL is the GitHub Pages copy.
     // Links are inert anchors: nothing is fetched at runtime.
-    var LIVE_URL = '';
+    var LIVE_URL = 'https://sam-wo.github.io/assay-copilot/'; // GitHub Pages, live once the repo is public
     var REPO_URL = 'https://github.com/Sam-Wo/assay-copilot'; // public after the interview
     function link(url, text) { return h('a', { class: 'pr-link', href: url, target: '_blank', rel: 'noopener noreferrer' }, text); }
     var footer = h('div', { class: 'pr-footer' },
@@ -5517,7 +5518,8 @@ svg text.v1-ann { font-size: var(--fs-s); }
         h('strong', null, 'Peter F. Renz'),
         h('span', { class: 'pr-sep', 'aria-hidden': 'true' }, '·'),
         h('span', { class: 'muted' }, 'Code: '), link(REPO_URL, 'github.com/Sam-Wo/assay-copilot'),
-        LIVE_URL ? [h('span', { class: 'pr-sep', 'aria-hidden': 'true' }, '·'), link(LIVE_URL, LIVE_URL.replace(/^https?:\/\//, ''))] : null));
+        LIVE_URL ? [h('span', { class: 'pr-sep', 'aria-hidden': 'true' }, '·'), h('span', { class: 'muted' }, 'Try it: '),
+          link(LIVE_URL, LIVE_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''))] : null));
 
     el.appendChild(h('div', { class: 'pr-wrap' },
       h('div', { class: 'pr-grid' }, story, worked, changed),

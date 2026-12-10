@@ -3,6 +3,7 @@
 One self-contained HTML file. It is both the presentation and a working demo. It runs offline
 from a local file, with no network calls, no dependencies and no backend.
 
+- **Try it online:** https://sam-wo.github.io/assay-copilot/ (GitHub Pages, deployed from `dist/` by `.github/workflows/pages.yml` on every push to `master`).
 - **Deliverable:** `dist/assay-copilot.html` (~300 KB). The PDF fallback is `dist/assay-copilot-fallback.pdf`; `dist/assay-copilot-fallback-cell.pdf` holds the two cell-mode screens (guard rail off, then on).
 - **Develop:** open `src/index.html` directly. Classic scripts on a global `AC` namespace.
 - **Build:** `node build.mjs`. This only inlines `src/` into one file; it is not a build system.
